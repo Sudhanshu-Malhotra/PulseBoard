@@ -1,36 +1,58 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+<div align="center">
+  <h1>🚀 PulseBoard</h1>
+  <p><b>Premium SaaS-style Project & Task Management Platform</b></p>
+  
+  <p>
+    <img src="https://img.shields.io/badge/Next.js-15-black?style=for-the-badge&logo=next.js" alt="Next.js" />
+    <img src="https://img.shields.io/badge/TypeScript-007ACC?style=for-the-badge&logo=typescript&logoColor=white" alt="TypeScript" />
+    <img src="https://img.shields.io/badge/Tailwind_CSS-38B2AC?style=for-the-badge&logo=tailwind-css&logoColor=white" alt="Tailwind CSS" />
+    <img src="https://img.shields.io/badge/Prisma-2D3748?style=for-the-badge&logo=prisma&logoColor=white" alt="Prisma" />
+    <img src="https://img.shields.io/badge/MySQL-4479A1?style=for-the-badge&logo=mysql&logoColor=white" alt="MySQL" />
+    <img src="https://img.shields.io/badge/Socket.io-010101?style=for-the-badge&logo=socket.io&logoColor=white" alt="Socket.io" />
+  </p>
+</div>
 
-## Getting Started
+---
 
-First, run the development server:
+PulseBoard is a robust, production-ready project and task manager engineered for performance, designed for maximum UX, and built to scale. It provides highly responsive Kanban boards, natural language task composition, and instant websocket synchronization. 
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
-```
+## ✨ Key Features
+- **Secure JWT Authentication**: Role-based access control protecting edge API routes.
+- **Smart Natural Language Parser**: Create tasks using conversational commands (e.g., _"Redesign homepage urgent due Friday"_).
+- **Real-Time Kanban Architecture**: Instantly synchronized task movements leveraging `@hello-pangea/dnd` and `Socket.io`.
+- **Premium UI & UX**: Silky-smooth Framer Motion interactions layered upon responsive `shadcn/ui` components and Tailwind v4.
+- **Enterprise-Ready Backend**: Statically-typed Prisma ORM bridging to a highly normalized MySQL relational database.
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+## 📦 Local Setup
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+1. **Clone & Install**
+   ```bash
+   git clone https://github.com/Sudhanshu-Malhotra/PulseBoard.git
+   cd PulseBoard
+   npm install
+   ```
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+2. **Configure Database**
+   Duplicate `.env.example` to `.env` and set your `DATABASE_URL` (MySQL).
+   ```bash
+   npx prisma db push
+   ```
 
-## Learn More
+3. **Optional: Seed Demo Data**
+   ```bash
+   node prisma/seed.js
+   ```
 
-To learn more about Next.js, take a look at the following resources:
+4. **Start Server**
+   ```bash
+   npm run dev
+   ```
+   > App runs seamlessly on `http://localhost:3000`
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+## 🚀 Deployment
+This application is strictly configured for **Railway** deployment out-of-the-box leveraging Nixpacks.
+- Push this repository to Railway.
+- It will automatically utilize `railway.json` and boot the custom dual-purpose `server.js` handling both the Next frontend and WebSocket backend endpoints.
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+---
+_Engineered with passion for scalable full-stack development._
